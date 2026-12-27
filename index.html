@@ -155,5 +155,180 @@
     </div>
   </footer>
 
+  <!-- Quick Size & Bag Modal -->
+<div id="jb-modal" class="jb-modal-backdrop" aria-hidden="true">
+  <div class="jb-modal-box">
+    <button type="button" id="jb-modal-close" class="jb-close-btn">&times;</button>
+    <span class="jb-modal-tag">SEASON 01 • LIMITED BATCH</span>
+    <h3 id="jb-item-name">Heavyweight Cotton Piece</h3>
+    <p id="jb-item-price" class="jb-price">$35.00</p>
+
+    <label class="jb-size-label">SELECT SIZE</label>
+    <div class="jb-size-grid">
+      <button type="button" class="jb-size-btn">S</button>
+      <button type="button" class="jb-size-btn active">M</button>
+      <button type="button" class="jb-size-btn">L</button>
+      <button type="button" class="jb-size-btn">XL</button>
+    </div>
+
+    <button type="button" id="jb-add-bag-btn" class="jb-submit-btn">ADD TO BAG</button>
+    <p id="jb-bag-feedback" class="jb-feedback"></p>
+  </div>
+</div>
+
+<style>
+  .jb-modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.72);
+    z-index: 9999;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .jb-modal-backdrop.open {
+    display: flex;
+  }
+  .jb-modal-box {
+    background: #ffffff;
+    color: #111111;
+    width: 100%;
+    max-width: 380px;
+    padding: 28px 24px;
+    position: relative;
+    border: 1px solid #e5e5e5;
+    font-family: inherit;
+    text-align: left;
+  }
+  .jb-close-btn {
+    position: absolute;
+    top: 12px;
+    right: 16px;
+    background: none;
+    border: none;
+    font-size: 26px;
+    cursor: pointer;
+    color: #111111;
+    line-height: 1;
+  }
+  .jb-modal-tag {
+    display: block;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    color: #666666;
+    margin-bottom: 6px;
+  }
+  .jb-modal-box h3 {
+    margin: 0 0 4px;
+    font-size: 20px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .jb-price {
+    margin: 0 0 18px;
+    font-size: 15px;
+    font-weight: 600;
+  }
+  .jb-size-label {
+    display: block;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  .jb-size-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+  .jb-size-btn {
+    padding: 10px 0;
+    background: #ffffff;
+    border: 1px solid #cccccc;
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+    transition: 0.15s ease;
+  }
+  .jb-size-btn.active,
+  .jb-size-btn:hover {
+    background: #111111;
+    color: #ffffff;
+    border-color: #111111;
+  }
+  .jb-submit-btn {
+    width: 100%;
+    padding: 13px;
+    background: #111111;
+    color: #ffffff;
+    border: none;
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 0.12em;
+    cursor: pointer;
+  }
+  .jb-submit-btn:hover {
+    opacity: 0.88;
+  }
+  .jb-feedback {
+    margin: 12px 0 0;
+    font-size: 13px;
+    font-weight: 600;
+    color: #15803d;
+    min-height: 18px;
+    text-align: center;
+  }
+</style>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const modal = document.getElementById("jb-modal");
+    const closeBtn = document.getElementById("jb-modal-close");
+    const itemNameEl = document.getElementById("jb-item-name");
+    const itemPriceEl = document.getElementById("jb-item-price");
+    const sizeBtns = document.querySelectorAll(".jb-size-btn");
+    const addBagBtn = document.getElementById("jb-add-bag-btn");
+    const feedbackEl = document.getElementById("jb-bag-feedback");
+
+    let selectedSize = "M";
+
+    // Attach click handler to every BUY NOW button/link on the page
+    document.querySelectorAll("button, a").forEach((el) => {
+      if (el.textContent.trim().toUpperCase() === "BUY NOW") {
+        el.addEventListener("click", (e) => {
+          e.preventDefault();
+          const card = el.closest("div, article, li, section");
+          const title = card?.querySelector("h3, h4")?.textContent.trim() || "Season 01 Piece";
+          const priceMatch = card?.textContent.match(/\$\d+(\.\d{2})?/);
+          itemNameEl.textContent = title;
+          itemPriceEl.textContent = priceMatch ? priceMatch[0] : "$35.00";
+          feedbackEl.textContent = "";
+          modal.classList.add("open");
+        });
+      }
+    });
+
+    sizeBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        sizeBtns.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        selectedSize = btn.textContent.trim();
+        feedbackEl.textContent = "";
+      });
+    });
+
+    addBagBtn.addEventListener("click", () => {
+      feedbackEl.textContent = `✓ Added ${itemNameEl.textContent} (Size ${selectedSize}) to your bag.`;
+    });
+
+    closeBtn.addEventListener("click", () => modal.classList.remove("open"));
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) modal.classList.remove("open");
+    });
+  });
+</script>
+
 </body>
 </html>
